@@ -1,0 +1,31 @@
+[tool.poetry]
+name = "tiktok-uploader-agent"
+version = "0.1.0"
+description = "CLI agent para upload de vídeos no TikTok via tiktok-uploader"
+authors = ["Você <you@example.com>"]
+readme = "README.md"
+license = "MIT"
+packages = [{ include = "ttuploader_agent" }]
+# Se quiser layout "src", mude para packages = [{ include = "ttuploader_agent", from = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.9,<4.0"
+tiktok-uploader = ">=1.0.17"
+typer = {version = ">=0.12.3", extras = ["all"]}
+pydantic = ">=2.7.0"
+python-dateutil = ">=2.9.0"
+tzdata = ">=2024.1"  # garante timezones em Windows/macOS mais antigos
+
+[tool.poetry.group.dev.dependencies]
+pyinstaller = { version = ">=6.6.0", python = ">=3.9,<3.13" }
+pytest = ">=8.2.0"
+
+[tool.poetry.scripts]
+uploader-agent = "ttuploader_agent.cli:app"
+
+[tool.poetry.urls]
+Homepage = "https://example.com"
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
